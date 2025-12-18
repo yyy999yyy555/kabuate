@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カブアテ！v4.5</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@900&family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="stock_data.js"></script>
+</head>
+<body>
+
+<button id="quit-btn" onclick="quitGame()">一時停止</button>
+
+<div id="perfect-overlay">
+    <div class="perfect-content">
+        <div style="font-size:8rem; color:#fbbc04; font-weight:900;">SSS</div>
+        <div style="font-size:2.5rem; font-weight:bold; margin-bottom:10px;">MISSION CLEAR!</div>
+        <div style="font-size:1.5rem; margin-bottom:40px;">「君、才能あるよ！」</div>
+        <button class="btn btn-outline" onclick="location.reload()">トップに戻る</button>
+    </div>
+</div>
+
+<div class="container">
+    
+    <div id="screen-menu" class="screen active">
+        <h1>カブアテ！</h1>
+        <p style="text-align:center; color:#ccc; font-size:0.9rem; margin-top:-10px; margin-bottom:10px; font-weight:bold; letter-spacing: 1px;">VER 4.5</p>
+
+        <div class="character-area">
+            <img src="kabu_chan.png" class="char-img" id="main-char" alt="カブアテ！ナビゲーター">
+        </div>
+        
+        <button class="btn btn-kentei" onclick="startGame('kentei')">
+            <div>
+                <div style="font-size:0.8rem; opacity:0.9;">実力診断</div>
+                <div style="font-size:1.1rem;">👑 カブアテ！検定</div>
+            </div>
+        </button>
+
+        <button class="btn btn-survival" onclick="startSurvivalGame()">
+            <div>
+                <div style="font-size:0.8rem; opacity:0.9;">目指せ億り人</div>
+                <div style="font-size:1.3rem;">🔥 サバイバルモード</div>
+            </div>
+        </button>
+
+        <button class="btn" onclick="preStartGame('endless')">
+            <div>
+                <div style="font-size:0.8rem; color:#888;">練習</div>
+                <div>∞ エンドレス</div>
+            </div>
+        </button>
+        
+        <div style="display:flex; gap:10px;">
+             <button class="btn btn-outline" onclick="preStartGame('rush')" style="font-size:0.9rem;">⚡ 銘柄コード早打ち</button>
+             <button class="btn btn-outline" onclick="alert('ランキング機能は開発中です！')" style="font-size:0.9rem;">🏆 ランキング</button>
+        </div>
+    </div>
+
+    <div id="screen-difficulty" class="screen">
+        <h2 style="text-align:center;">難易度を選んでね</h2>
+        <div class="character-area" style="height:100px;">
+             <div style="font-size:4rem; animation: floatChar 3s ease-in-out infinite;">🤔</div>
+        </div>
+        <button class="btn" style="border-left:5px solid #34a853;" onclick="selectDifficulty('easy')">🔰 初級 (225銘柄)</button>
+        <button class="btn" style="border-left:5px solid #fbbc04;" onclick="selectDifficulty('normal')">🏢 中級 (全1600社+)</button>
+        <button class="btn btn-outline" onclick="showScreen('screen-menu')">戻る</button>
+    </div>
+
+    <div id="screen-quiz" class="screen">
+        <div style="display:flex; justify-content:space-between; color:#666; margin-bottom:10px;"><span id="quiz-progress">1/10</span><span id="quiz-mode-title">MODE</span></div>
+        <div class="quiz-card">
+            <span class="badge">特色</span><div class="question-text" id="quiz-text">問題</div>
+            <div id="quiz-answer" class="answer-area">
+                <hr style="border:none; border-top:1px dashed #ccc; margin:15px 0;">
+                <div class="answer-text" id="quiz-answer-text">答え</div>
+                <div class="stock-info">
+                    <div class="info-item"><span class="info-label">時価総額</span><span class="info-value" id="info-mc">-</span></div>
+                    <div class="info-item"><span class="info-label">PER</span><span class="info-value" id="info-per">-</span></div>
+                </div>
+            </div>
+        </div>
+        <div id="action-area"></div>
+    </div>
+
+    <div id="screen-kentei" class="screen">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span id="kentei-progress">Q. 1/20</span><span id="kentei-type" style="background:#eee; padding:2px 8px; border-radius:4px; font-size:0.8rem;">銘柄あて</span></div>
+        
+        <div class="quiz-card" style="min-height: 120px; flex-grow: 0; margin-bottom:10px; padding:15px;">
+            <span class="badge" id="kentei-badge">問題</span>
+            <div class="question-text" id="kentei-question">問題文</div>
+        </div>
+        
+        <div id="kentei-choices"></div>
+    </div>
+
+    <div id="screen-rush" class="screen">
+        <div style="display:flex; justify-content:space-between; align-items:center; color:#666; margin-bottom:10px;">
+            <span id="rush-timer">0s</span><span id="rush-progress">1 / 20</span><span id="rush-score" style="color:#ea4335; font-weight:bold;">1000pt</span>
+        </div>
+        <div class="quiz-card" style="flex-grow:0; min-height:100px;"><span class="badge">銘柄</span><div class="question-text" id="rush-name" style="text-align:center;">TOYOTA</div></div>
+        <div class="input-display" id="rush-input"></div>
+        <div class="numpad">
+            <button class="key" onclick="typeKey('7')">7</button><button class="key" onclick="typeKey('8')">8</button><button class="key" onclick="typeKey('9')">9</button>
+            <button class="key" onclick="typeKey('4')">4</button><button class="key" onclick="typeKey('5')">5</button><button class="key" onclick="typeKey('6')">6</button>
+            <button class="key" onclick="typeKey('1')">1</button><button class="key" onclick="typeKey('2')">2</button><button class="key" onclick="typeKey('3')">3</button>
+            <button class="key" onclick="typeKey('A')">A</button><button class="key" onclick="typeKey('0')">0</button><button class="key" onclick="typeKey('BS')">⌫</button>
+            <button class="key key-enter" onclick="submitRush()">ENTER</button>
+        </div>
+    </div>
+
+    <div id="screen-survival" class="screen">
+        <div style="margin-bottom:5px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:5px; padding:0 5px;">
+                <span id="survival-level" style="font-size:1.2rem; font-weight:900; color:var(--primary);">LV.1</span>
+                <span id="survival-q-count" style="font-size:1rem; font-weight:bold; color:#666;">1問目</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:2px; font-size:0.8rem; color:#666;">
+                <span>体力</span>
+            </div>
+            <div style="width:100%; height:12px; background:#ddd; border-radius:10px; overflow:hidden;">
+                <div id="survival-hp-bar" style="width:100%; height:100%; background:var(--success); transition: width 0.1s linear;"></div>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-bottom:15px; position:relative;">
+            <div id="survival-assets" style="font-size:2.2rem; font-weight:900; color:#fbbc04; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); line-height:1.2;">0円</div>
+            <div id="floating-score-container" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></div>
+        </div>
+
+        <div id="survival-combo" style="position:absolute; top:25%; left:0; width:100%; text-align:center; font-size:3rem; font-weight:900; color:rgba(255,215,0,0.8); pointer-events:none; transition: all 0.3s ease-out; z-index:10; opacity:0;"></div>
+
+        <div class="quiz-card">
+            <span class="badge" style="background:var(--accent);">サバイバル</span>
+            <div class="question-text" id="survival-q-text">問題文</div>
+            <div id="survival-answer-area" class="answer-area">
+                <hr style="border:none; border-top:1px dashed #ccc; margin:15px 0;">
+                <div class="answer-text" id="survival-ans-text">答え</div>
+                <div class="stock-info" id="survival-info"></div>
+            </div>
+        </div>
+        <div id="survival-btn-area"></div>
+    </div>
+
+    <div id="screen-result" class="screen">
+        <h2 style="text-align:center; color:#ccc; margin:0;">RESULT</h2>
+        <div class="character-area" style="height:120px;">
+             <div style="font-size:5rem; animation: floatChar 3s ease-in-out infinite;">🙌</div>
+        </div>
+        
+        <p id="result-difficulty" style="text-align:center; font-weight:bold; color:#888; margin-bottom:5px;">難易度: -</p>
+        <div id="result-rank-area" style="display:none;"><div id="rank-text" class="rank-title">B</div></div>
+        <div class="result-main-container">
+            <div id="result-label" style="font-size: 0.9rem; color: #666; font-weight: bold;">TOTAL SCORE</div>
+            <div id="result-main" class="animated-score">0</div>
+        </div>
+        <p style="text-align:center; color:#888; line-height:1.6;" id="result-sub">詳細データ</p>
+        <button class="btn" style="margin-top:20px;" onclick="location.reload()">トップに戻る</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script src="mode_survival.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>

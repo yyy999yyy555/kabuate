@@ -1,0 +1,302 @@
+:root { 
+    --primary: #4A90E2; 
+    --accent: #FF6B6B; /* サバイバル用アクセント */
+    --success: #34a853; 
+    --warning: #fbbc04; 
+    --bg: #F0F4F8; 
+    --card: #ffffff; 
+    --text: #333333; 
+    --shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+body { 
+    /* 丸みのあるフォント優先 */
+    font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic Pro", "Helvetica Neue", Arial, sans-serif; 
+    background: var(--bg); 
+    background-image: radial-gradient(#E1E8ED 1px, transparent 1px);
+    background-size: 20px 20px; 
+    color: var(--text); 
+    padding: 20px; 
+    display: flex; 
+    justify-content: center; 
+    min-height: 100vh; 
+    margin: 0; 
+    box-sizing: border-box; /* 追記：はみ出し防止 */
+}
+
+.container { 
+    width: 100%; 
+    max-width: 480px; 
+    background: var(--card); 
+    border-radius: 30px; 
+    box-shadow: var(--shadow); 
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column; 
+    height: 85vh; 
+    position: relative; 
+    z-index: 1; 
+}
+
+.screen { 
+    display: none; 
+    flex-direction: column; 
+    height: 100%; 
+    padding: 20px; 
+    overflow-y: auto; 
+    box-sizing: border-box; 
+}
+
+.active { display: flex; }
+
+/* --- ボタンデザイン --- */
+.btn { 
+    background: #fff; 
+    color: var(--text); 
+    border: 2px solid #eee; 
+    padding: 18px; 
+    border-radius: 20px; 
+    font-size: 1.1rem; 
+    font-weight: bold; 
+    cursor: pointer; 
+    width: 100%; 
+    margin-bottom: 15px; 
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 0 #eee; 
+    position: relative;
+    text-align: left;
+    display: flex;
+    align-items: center;
+}
+
+.btn:active { 
+    transform: translateY(4px); 
+    box-shadow: none; 
+}
+
+.btn::after {
+    content: "▶";
+    position: absolute;
+    right: 20px;
+    color: #ccc;
+    font-size: 0.8rem;
+}
+
+.btn-survival {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 0 #E04040;
+}
+.btn-survival::after { color: rgba(255,255,255,0.6); }
+
+/* 検定モードボタン（青） */
+.btn-kentei {
+    background: linear-gradient(135deg, #4A90E2, #00B4DB);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 0 #2A70C2;
+}
+.btn-kentei::after { color: rgba(255,255,255,0.6); }
+
+.btn-outline { 
+    background: transparent; 
+    border: 2px dashed #ccc; 
+    color: #888; 
+    box-shadow: none;
+    text-align: center;
+    justify-content: center;
+}
+.btn-outline::after { content: ""; }
+
+/* --- キャラクター表示エリア --- */
+.character-area {
+    text-align: center;
+    margin: 0 0 20px;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 10px;
+}
+
+.char-img {
+    width: auto;
+    height: auto;
+    max-width: 90%;
+    max-height: 260px;
+    object-fit: contain;
+    animation: floatChar 3s ease-in-out infinite;
+    
+    /* 白背景を透明化する魔法 */
+    mix-blend-mode: multiply; 
+}
+
+@keyframes floatChar {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- クイズカード --- */
+.quiz-card { 
+    background: #F8FBFF; 
+    border: 2px solid #EBF0F5;
+    padding: 25px; 
+    border-radius: 25px; 
+    margin-bottom: 20px; 
+    flex-grow: 1; /* 余白があれば広げる */
+    flex-shrink: 0; /* 縮ませない */
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    position: relative; 
+}
+
+.badge { 
+    background: var(--primary); 
+    color: white; 
+    padding: 6px 12px; 
+    border-radius: 20px; 
+    font-size: 0.8rem; 
+    align-self: flex-start; 
+    margin-bottom: 15px; 
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.question-text { font-size: 1.3rem; font-weight: bold; line-height: 1.6; color: #444; }
+
+.answer-area { display: none; margin-top: 20px; animation: fadeIn 0.3s; }
+.answer-text { font-size: 1.6rem; text-align: center; margin-bottom: 15px; font-weight: bold; color: var(--success); }
+
+.stock-info { 
+    background: #fff; 
+    border-radius: 15px; 
+    padding: 15px; 
+    font-size: 0.95rem; 
+    color: #555; 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px; 
+    border: 1px solid #eee;
+}
+
+.choice-btn { 
+    background: #fff; 
+    border: 2px solid #eee; 
+    color: #555; 
+    padding: 15px; 
+    border-radius: 15px; 
+    font-size: 1rem; 
+    font-weight:bold; 
+    cursor: pointer; 
+    width: 100%; 
+    margin-bottom: 10px; 
+    text-align: left; 
+    transition: background 0.2s;
+    /* ボタン内要素の配置 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* --- レインボー演出 --- */
+@keyframes rainbow-flash {
+  0% { color: #ff0000; text-shadow: 0 0 10px #ff0000; }
+  50% { color: #00ff00; text-shadow: 0 0 20px #00ff00; }
+  100% { color: #0000ff; text-shadow: 0 0 10px #0000ff; }
+}
+.rainbow-mode { animation: rainbow-flash 0.3s linear infinite; font-weight: 900 !important; }
+
+/* --- その他UI --- */
+.result-main-container { padding: 30px; border-radius: 30px; background: #fff; border: 2px solid #eee; margin: 10px 0; text-align: center; }
+.animated-score { font-size: 3.5rem; font-weight: 900; color: var(--primary); line-height: 1; margin: 10px 0; word-break: break-all; }
+.score-gold { background: linear-gradient(to bottom, #FFD700, #FF8C00); -webkit-background-clip: text; color: transparent; }
+.rank-title { font-size: 5rem; font-weight: 900; text-align: center; margin: 0; line-height: 1; animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+.numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; }
+.key { background: #f1f3f4; border: 1px solid #ddd; padding: 15px 0; font-size: 1.5rem; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.key-enter { grid-column: span 3; background: var(--primary); color: white; }
+.input-display { font-size: 2rem; text-align: center; padding: 10px; border-bottom: 2px solid var(--primary); margin-bottom: 10px; min-height: 40px; }
+
+#quit-btn { display: none; position: fixed; top: 15px; right: 15px; background: #eee; color: #555; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; z-index: 2000; font-size: 0.85rem; }
+
+.error-bg { background-color: #FFF0F0 !important; transition: background 0.2s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes popIn { 0% { transform: scale(0); opacity: 0; } 80% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); } }
+
+#perfect-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000; flex-direction: column; justify-content: center; align-items: center; background: rgba(255,255,255,0.95); }
+.perfect-content { text-align: center; color: var(--text); }
+
+/* タイトルロゴ */
+#screen-menu h1 {
+    font-family: 'Zen Maru Gothic', sans-serif; 
+    font-weight: 900; 
+    font-size: 3.5rem !important; 
+    color: #4A90E2; 
+    text-shadow: 
+        3px 3px 0 #ffffff,
+        6px 6px 0 rgba(74, 144, 226, 0.2);
+    transform: none; 
+    text-align: center;
+    margin-bottom: 15px !important;
+    letter-spacing: 1px;
+}
+
+/* ---------------------------------------------------
+   ★スマホ・モバイル向けの最適化（レスポンシブ対応）★
+   --------------------------------------------------- */
+@media (max-width: 600px) {
+    body {
+        padding: 0; /* 余白をなくして画面いっぱい使う */
+        background-size: 10px 10px; /* ドットを小さく */
+    }
+
+    .container {
+        border-radius: 0; /* 角丸をなくす */
+        width: 100%;
+        max-width: 100%;
+        height: 100dvh; /* アドレスバー除いた画面の高さいっぱい */
+        box-shadow: none;
+    }
+
+    /* メニュー画面のタイトルサイズ調整 */
+    #screen-menu h1 {
+        font-size: 2.8rem !important;
+        margin-top: 20px;
+    }
+
+    /* キャラエリアも少し小さく */
+    .character-area {
+        height: 220px;
+    }
+    
+    /* クイズカードの余白調整 */
+    .quiz-card {
+        padding: 15px;
+        margin-bottom: 10px;
+    }
+    .question-text {
+        font-size: 1.1rem;
+    }
+
+    /* ★ここが重要！サバイバルモードのボタンエリアを2列グリッドにする */
+    #survival-btn-area {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2列にする */
+        gap: 8px; /* ボタン同士の間隔 */
+        padding-bottom: 20px; /* 下に余裕を持たせる */
+    }
+
+    /* スマホ時のボタン調整 */
+    #survival-btn-area .choice-btn {
+        width: 100%;
+        margin-bottom: 0; /* グリッドのgapで調整するのでマージンなし */
+        padding: 8px 5px !important; /* パディングを小さく強制 */
+        font-size: 0.85rem; /* 文字サイズを少し小さく */
+        min-height: 55px; /* 押しやすい高さを確保 */
+        text-align: center; /* 中央寄せ */
+        align-items: center;
+    }
+}
